@@ -12,6 +12,9 @@
 
 </div>
 
+> [!IMPORTANT]
+> This repository is archived. The part-time tools and the scheduled sign-in recipe now live in [zyx1121/nycu](https://github.com/zyx1121/nycu): see [docs/parttime-schedule.md](https://github.com/zyx1121/nycu/blob/main/docs/parttime-schedule.md).
+
 Part-time staff at NYCU sign in and out on the portal for each shift. A missed click costs pay. This project runs that flow as Playwright tests: it logs in to the NYCU portal with your account and TOTP, then clicks sign in or sign out. A scheduler runs the tests at fixed times.
 
 ## Features

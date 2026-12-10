@@ -14,6 +14,9 @@
 
 </div>
 
+> [!IMPORTANT]
+> 本 repo 已归档。工读签到工具与排程做法已移到 [zyx1121/nycu](https://github.com/zyx1121/nycu)，请看 [docs/parttime-schedule.md](https://github.com/zyx1121/nycu/blob/main/docs/parttime-schedule.md)。
+
 阳明交大的兼任人员每个班次都要在 portal 签到与签退，漏按一次就少一份薪水。这个项目把这套流程写成 Playwright 测试：用你的账号与 TOTP 登录 NYCU portal，再按下签到或签退。调度器会在固定时间运行测试。
 
 ## 功能
