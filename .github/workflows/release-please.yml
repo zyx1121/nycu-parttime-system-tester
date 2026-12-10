@@ -1,0 +1,30 @@
+name: release-please
+
+# Publishing is a merge, not a command. Every push to main hands the commit log
+# to Release Please, which keeps one open pull request holding the next version
+# and the changelog. Merging that pull request is the release: it tags
+# `v<version>` and cuts the GitHub release with the notes. Any other push only
+# refreshes the pending pull request.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
